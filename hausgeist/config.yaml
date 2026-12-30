@@ -1,6 +1,6 @@
 name: "Hausgeist"
 description: "Ontological RDF/SHACL state reasoner and pure hardware effector"
-version: "0.1.0"
+version: "0.1.1"
 slug: "hausgeist"
 init: false
 arch:

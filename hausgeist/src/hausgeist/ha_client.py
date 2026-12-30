@@ -6,6 +6,7 @@ import json
 import logging
 import os
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Awaitable, Callable
 
 import aiohttp
@@ -34,7 +35,16 @@ class HomeAssistantClient:
         rest_url: str = "http://supervisor/core/api",
         ws_url: str = "ws://supervisor/core/websocket",
     ) -> None:
-        self.token = token or os.environ["SUPERVISOR_TOKEN"]
+        if token:
+            self.token = token
+        elif "SUPERVISOR_TOKEN" in os.environ:
+            self.token = os.environ["SUPERVISOR_TOKEN"]
+        else:
+            s6_token = Path("/run/s6/container_environment/SUPERVISOR_TOKEN")
+            if s6_token.exists():
+                self.token = s6_token.read_text(encoding="utf-8").strip()
+            else:
+                raise KeyError("SUPERVISOR_TOKEN not found in env or s6 container_environment")
         self.rest_url = rest_url.rstrip("/")
         self.ws_url = ws_url
         self._msg_id = 1
