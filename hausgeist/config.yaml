@@ -1,0 +1,24 @@
+name: "Hausgeist"
+description: "Ontological RDF/SHACL state reasoner and pure hardware effector"
+version: "0.1.0"
+slug: "hausgeist"
+init: false
+arch:
+  - aarch64
+  - amd64
+startup: services
+boot: auto
+hassio_api: true
+homeassistant_api: true
+map:
+  - homeassistant_config:ro
+options:
+  config_dir: "/homeassistant/hausgeist"
+  reconcile_interval_seconds: 60
+  dry_run: true
+  log_level: "info"
+schema:
+  config_dir: str
+  reconcile_interval_seconds: int(5,3600)
+  dry_run: bool
+  log_level: list(debug|info|warning|error)
